@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Работа ученика по ютубу</title>
+  </head>
+
+  <style>
+    html {
+      background-color: bisque;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      height: 100vh;
+    }
+
+    input {
+      height: 60px;
+      width: 800px;
+      outline: none;
+      font-size: 24px;
+    }
+
+    button {
+      width: 300px;
+      height: 40px;
+      font-size: 20px;
+    }
+
+    iframe {
+      width: 400px;
+      height: 200px;
+    }
+
+    main {
+      display: flex;
+      gap: 20px;
+    }
+    .songs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+  </style>
+  <body>
+    <main>
+      <iframe
+        id="iframe"
+        src="https://www.youtube.com/embed/umH6w8pS3bc"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+      <div class="songs">
+        <a
+          href="https://youtu.be/mXb_Bz7GeMI?si=Rf6gbHXMIx4fonht"
+          onclick="copyLink(event, this)"
+          >Redneck Rock</a
+        >
+        <a
+          href="https://youtu.be/H05hKwh7sfY?si=tZcsfKwVvBJZZRZ9"
+          onclick="copyLink(event, this)"
+          >Country Rock</a
+        >
+        <a
+          href="https://youtu.be/BKpOkGCFKKQ?si=yP2UsI7-c8-KMNar"
+          onclick="copyLink(event, this)"
+          >Redneck Rockin’ Southern Rock</a
+        >
+        <a
+          href="https://youtu.be/ww6N-jyjsbw?si=ImDJOiuJaovSTz_r"
+          onclick="copyLink(event, this)"
+          >Gentleman Songs (Vol.3)</a
+        >
+      </div>
+    </main>
+    <input id="link_input" type="text" placeholder="Ссылка на видео" />
+    <button id="gogo">Погнали</button>
+  </body>
+  <script>
+    let links = [
+      "https://youtu.be/mXb_Bz7GeMI?si=Rf6gbHXMIx4fonht",
+      "https://youtu.be/H05hKwh7sfY?si=tZcsfKwVvBJZZRZ9",
+    ];
+    // https://youtu.be/umH6w8pS3bc?si=jrJucKqHkYiOjSFg
+    const input = document.getElementById("link_input");
+    const btn = document.getElementById("gogo");
+    const iframe = document.getElementById("iframe");
+
+    btn.onclick = noad;
+
+    function noad() {
+      let video = input.value.split("/")[3].split("?")[0];
+      console.log(video);
+      let embedNew = `https://www.youtube.com/embed/${video}`;
+      iframe.setAttribute("src", embedNew);
+    }
+    function copyLink(event, element) {
+      event.preventDefault(); // Отключаем переход по ссылке
+      const link = element.getAttribute("href");
+      input.value = link;
+      // navigator.clipboard
+      //   .writeText(link)
+      //   .then(() => {
+      //     console.log("Скопировано:", link);
+      //     // Можно добавить всплывающее уведомление об успешном копировании
+      //   })
+      //   .catch((err) => {
+      //     console.error("Ошибка копирования:", err);
+      //   });
+    }
+  </script>
+</html>
